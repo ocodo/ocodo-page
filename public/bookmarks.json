@@ -2696,6 +2696,15 @@
             "last_modified": null,
             "href": "https://github.com/oxydizer/rediwm",
             "tags": []
+          },
+          {
+            "type": "bookmark",
+            "name": "device cross-platform digital audio workstation",
+            "id": "KeLP3UBUfrSw",
+            "add_date": "2026-12-01 12:44:00+07:00",
+            "last_modified": null,
+            "href": "https://github.com/devicedaw/device#status",
+            "tags": []
           }
         ]
       },
