@@ -2705,6 +2705,15 @@
             "last_modified": null,
             "href": "https://github.com/devicedaw/device#status",
             "tags": []
+          },
+          {
+            "type": "bookmark",
+            "name": "QuixiAI/nvdriver",
+            "id": "5B_2bfn_gt0b",
+            "add_date": "2026-12-02 06:57:58+07:00",
+            "last_modified": null,
+            "href": "https://github.com/QuixiAI/nvdriver",
+            "tags": []
           }
         ]
       },
