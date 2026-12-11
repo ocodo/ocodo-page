@@ -5,31 +5,50 @@ import { OcodoLinksProvider, useOcodoLinks } from "@/contexts/ocodo-links-contex
 import { TextClock } from "@/components/text-clock"
 import { OcodoLinkFolders } from "@/components/ocodo-link-folders"
 import { OcodoPageSettings } from "@/components/ocodo-page-settings"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { CircleX } from "lucide-react"
+import { BookmarkServiceProvider, useBookmarkService } from "@/contexts/bookmark-service-context"
 
 function App() {
 
 
   return (
-    <OcodoLinksProvider>
-      <ThemeProvider>
-        <Main />
-        <Toaster />
-      </ThemeProvider>
-    </OcodoLinksProvider>
+    <BookmarkServiceProvider>
+      <TooltipProvider>
+        <OcodoLinksProvider>
+          <ThemeProvider>
+            <Main />
+            <Toaster />
+          </ThemeProvider>
+        </OcodoLinksProvider>
+      </TooltipProvider>
+    </BookmarkServiceProvider>
   )
 }
 
 const Main = () => {
-  const { selectFolders, toggleSelectFolders } = useOcodoLinks();
+  const { selectFolders, toggleSelectFolders, editMode, setEditMode } = useOcodoLinks();
+  const { available: bookmarkServiceAvailable } = useBookmarkService();
   return <>
-    <Heading tinyChildren={
-      <>
-        <TextClock timeOnly={true} title='Bangkok' />
-        <div>/</div>
-        <TextClock timeZone="Europe/London" timeOnly={true} title='London' />
-      </>
-    } />
+    <Heading
+      serviceAvailable={bookmarkServiceAvailable}
+      onSettings={() => {
+        setEditMode(false);
+        toggleSelectFolders(true);
+      }}
+      onEditMode={() => {
+        toggleSelectFolders(false);
+        setEditMode(!editMode);
+      }}
+      editMode={editMode}
+      tinyChildren={
+        <>
+          <TextClock timeOnly={true} title='Bangkok' />
+          <div>/</div>
+          <TextClock timeZone="Europe/London" timeOnly={true} title='London' />
+        </>
+      }
+    />
     {
       selectFolders &&
       <>
@@ -46,7 +65,7 @@ const Main = () => {
           `}>
           <div className="relative">
             <CircleX
-              onClick={toggleSelectFolders}
+            onClick={() => toggleSelectFolders()}
               className={`
                 absolute
                 top-0 right-0

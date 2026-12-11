@@ -21,6 +21,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { Grip } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import packageJson from "../../package.json";
 
 const SortableFolderItem = ({ id, name, onToggle }: { id: string; name: string; onToggle: () => void }) => {
   const {
@@ -66,7 +67,7 @@ const SortableFolderItem = ({ id, name, onToggle }: { id: string; name: string; 
 };
 
 
-export const OcodoPageSettings = forwardRef<HTMLDivElement, {}>((_, ref) => {
+export const OcodoPageSettings = forwardRef<HTMLDivElement, Record<string, never>>((_, ref) => {
   const { getAvailableFolders, folders, setFolders, toggleSelectFolders, setShowFolderTitles, showFolderTitles } = useOcodoLinks();
   const [preSelectedFolders, setPreSelectedFolders] = useState<string[]>(folders ?? []);
 
@@ -109,7 +110,7 @@ export const OcodoPageSettings = forwardRef<HTMLDivElement, {}>((_, ref) => {
         <div>
 
           <div className="text-2xl font-bold tracking-tighter select-none">
-            Select link groups...
+            Settings
           </div>
 
           {/* Available folders */}
@@ -211,10 +212,13 @@ export const OcodoPageSettings = forwardRef<HTMLDivElement, {}>((_, ref) => {
           </div>
           <div
             className={cn(cardButton, "bg-amber-400 dark:bg-amber-950 hover:bg-amber-500 hover:dark:bg-amber-600")}
-            onClick={toggleSelectFolders}
+            onClick={() => toggleSelectFolders()}
           >
             Cancel
           </div>
+        </div>
+        <div className="mt-4 self-start text-xs text-foreground/40">
+          v{packageJson.version}
         </div>
       </div>
     </div>

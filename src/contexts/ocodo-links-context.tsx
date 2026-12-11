@@ -1,7 +1,8 @@
 import type React from 'react';
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import type { Dispatch, SetStateAction, RefObject } from 'react'
-import { useLocalStorage, useToggle } from 'react-use';
+import { useLocalStorage } from 'react-use';
+import { useBookmarkService } from '@/contexts/bookmark-service-context';
 
 export interface Bookmark {
   type: "bookmark";
@@ -42,9 +43,13 @@ interface OcodoLinksContextType {
   setFolders: Dispatch<SetStateAction<string[] | undefined>>;
   selectFromAvailableFoldersRef: RefObject<HTMLDivElement | null>;
   selectFolders: boolean;
-  toggleSelectFolders: (nextValue?: any) => void;
+  toggleSelectFolders: (nextValue?: boolean) => void;
   showFolderTitles: boolean | undefined;
   setShowFolderTitles: (nextValue?: boolean) => void;
+  editMode: boolean;
+  setEditMode: Dispatch<SetStateAction<boolean>>;
+  deleteBookmark: (bookmarkId: string, folderId: string) => Promise<void>;
+  moveBookmark: (bookmarkId: string, sourceFolderId: string, destinationFolderId: string) => Promise<void>;
 }
 
 export const defaultFolders = [
@@ -63,13 +68,37 @@ export const defaultFolders = [
 
 const OcodoLinksContext = createContext<OcodoLinksContextType | undefined>(undefined);
 
+const updateFolder = (
+  folder: Folder,
+  folderId: string,
+  updateChildren: (children: BookmarkItem[]) => BookmarkItem[],
+): Folder => {
+  if (folder.id === folderId) {
+    return { ...folder, children: updateChildren(folder.children) };
+  }
+  return {
+    ...folder,
+    children: folder.children.map((item) =>
+      item.type === "folder" ? updateFolder(item, folderId, updateChildren) : item
+    ),
+  };
+};
+
 export const OcodoLinksProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const {
+    deleteBookmark: deleteBookmarkFromService,
+    moveBookmark: moveBookmarkInService,
+  } = useBookmarkService();
   const [folders, setFolders] = useLocalStorage<string[]>('folders', defaultFolders)
   const [ocodoLinksRootFolder, setOcodoLinksRootFolder] = useState<Folder | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<Error | null>(null);
   const selectFromAvailableFoldersRef = useRef<HTMLDivElement | null>(null);
-  const [selectFolders, toggleSelectFolders] = useToggle(false)
+  const [selectFolders, setSelectFolders] = useState(false)
+  const toggleSelectFolders = useCallback((nextValue?: boolean) => {
+    setSelectFolders((currentValue) => nextValue ?? !currentValue)
+  }, [])
+  const [editMode, setEditMode] = useState(false)
   const [showFolderTitles, setShowFolderTitles] = useLocalStorage<boolean | undefined>('show-folder-names', false);
 
   const findFolderRecursive = (items: BookmarkItem[], folderName: string): Folder | undefined => {
@@ -139,6 +168,40 @@ export const OcodoLinksProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     return bookmarks;
   }, [ocodoLinksRootFolder]);
 
+  const deleteBookmark = useCallback(async (bookmarkId: string, folderId: string) => {
+    await deleteBookmarkFromService(bookmarkId, folderId);
+    setOcodoLinksRootFolder((root) =>
+      root
+        ? updateFolder(root, folderId, (children) =>
+          children.filter((item) => item.type === "separator" || item.id !== bookmarkId)
+        )
+        : root
+    );
+  }, [deleteBookmarkFromService]);
+
+  const moveBookmark = useCallback(async (
+    bookmarkId: string,
+    sourceFolderId: string,
+    destinationFolderId: string,
+  ) => {
+    await moveBookmarkInService(bookmarkId, sourceFolderId, destinationFolderId);
+    setOcodoLinksRootFolder((root) => {
+      if (!root || sourceFolderId === destinationFolderId) return root;
+
+      let movedBookmark: Bookmark | undefined;
+      const withoutBookmark = updateFolder(root, sourceFolderId, (children) => {
+        movedBookmark = children.find(
+          (item): item is Bookmark => item.type === "bookmark" && item.id === bookmarkId
+        );
+        return children.filter((item) => item.type === "separator" || item.id !== bookmarkId);
+      });
+
+      if (!movedBookmark) return root;
+      const bookmarkToMove = movedBookmark;
+      return updateFolder(withoutBookmark, destinationFolderId, (children) => [...children, bookmarkToMove]);
+    });
+  }, [moveBookmarkInService]);
+
   return (
     <OcodoLinksContext.Provider
       value={{
@@ -155,6 +218,10 @@ export const OcodoLinksProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         toggleSelectFolders,
         showFolderTitles,
         setShowFolderTitles,
+        editMode,
+        setEditMode,
+        deleteBookmark,
+        moveBookmark,
       }}
     >
       {children}
