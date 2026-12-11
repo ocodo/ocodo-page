@@ -412,6 +412,15 @@
             "last_modified": null,
             "href": "https://spike.news/",
             "tags": []
+          },
+          {
+            "type": "bookmark",
+            "name": "Evangelion UI: React",
+            "id": "QHmPzQCvDXjT",
+            "add_date": "2026-12-11 07:47:08+07:00",
+            "last_modified": null,
+            "href": "https://www.ff.bio/ui/evangelion",
+            "tags": []
           }
         ]
       },
