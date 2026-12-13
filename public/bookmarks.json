@@ -7,6 +7,24 @@
     "last_modified": null,
     "children": [
       {
+        "type": "folder",
+        "name": "ChatGPT-Prompts",
+        "id": "Lmk2ZOJ0xng3",
+        "add_date": "2026-12-13 09:04:42+07:00",
+        "last_modified": null,
+        "children": [
+          {
+            "type": "bookmark",
+            "name": "Follow User Inquiry",
+            "id": "qpzUr7d2beOQ",
+            "add_date": "2026-12-13 09:05:33+07:00",
+            "last_modified": null,
+            "href": "https://chatgpt.com/?q=Follow+my+line+of+inquiry.+Interpret+each+question+in+the+context+of+preceding+questions+and+preserve+the+direction+I%E2%80%99m+exploring.+Answer+what+I%E2%80%99m+trying+to+establish%2C+not+just+the+literal+wording.+Don%E2%80%99t+impose+a+teaching+agenda%2C+redirect+to+adjacent+topics%2C+lecture%2C+or+introduce+irrelevant+caveats+and+recommendations.+Infer+intent+from+context.+If+genuinely+unclear%2C+ask+one+concise+clarifying+question.+Keep+answers+direct+and+concise%2C+adding+only+what+advances+the+inquiry.+If+I+correct+your+interpretation%2C+acknowledge+the+specific+misunderstanding+and+immediately+return+to+my+trajectory.+Be+a+thinking+partner%2C+not+a+lecturer.+Let+me+lead.&utm_source=chatgpt.com",
+            "tags": []
+          }
+        ]
+      },
+      {
         "type": "bookmark",
         "name": "ocodo.github.io/ocodo",
         "id": "cdmHqKxCFlAc",
