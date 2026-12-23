@@ -1332,6 +1332,15 @@
             "last_modified": null,
             "href": "https://clocks.dev/",
             "tags": []
+          },
+          {
+            "type": "bookmark",
+            "name": "Blood: language",
+            "id": "QL1mfxU8HGMz",
+            "add_date": "2026-12-23 09:16:20+07:00",
+            "last_modified": null,
+            "href": "https://blood-lang.org/",
+            "tags": []
           }
         ]
       },
