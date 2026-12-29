@@ -44,6 +44,9 @@ export const OcodoLinks: FC<OcodoLinksProps> = ({ folder }) => {
   const [selectedDestinationId, setSelectedDestinationId] = useState("");
   const [pendingMove, setPendingMove] = useState<BookmarkMove | null>(null);
   const bookmarks = getBookmarksByFolderName(folder);
+  const displayedBookmarks = folder.toLocaleLowerCase().startsWith("interesting") || folder.startsWith("pinned")
+    ? [...bookmarks].reverse()
+    : bookmarks;
   const currentFolder = ocodoLinksRootFolder
     ? findFolderRecursive(ocodoLinksRootFolder.children, folder)
     : undefined;
@@ -102,7 +105,7 @@ export const OcodoLinks: FC<OcodoLinksProps> = ({ folder }) => {
         </div>
       }
       <ul>
-        {bookmarks.map((bookmark) => (
+        {displayedBookmarks.map((bookmark) => (
           <li key={bookmark.id} className="group flex items-center justify-between gap-2 py-1">
             <a href={bookmark.href} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate">
               {bookmark.name}
