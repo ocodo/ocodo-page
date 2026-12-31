@@ -1998,6 +1998,15 @@
             "last_modified": null,
             "href": "https://www.youtube.com/watch?v=EXBeOrOZl9o",
             "tags": []
+          },
+          {
+            "type": "bookmark",
+            "name": "Anatomy Of An AI Kill Chain",
+            "id": "XvSaPCGG0cuB",
+            "add_date": "2026-12-31 11:08:38+07:00",
+            "last_modified": null,
+            "href": "https://ai-killchain.airwars.org/",
+            "tags": []
           }
         ]
       },
